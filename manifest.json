@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Unsubscribe Radar",
+  "version": "0.1.0",
+  "icons": { "128": "icon.png" },
+  "description": "Finds Gmail newsletters you never open. One click to unsubscribe and archive the backlog.",
+  "permissions": ["identity", "storage"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+"action": { "default_title": "Unsubscribe Radar", "default_icon": "icon.png" },  "oauth2": {
+    "client_id": "230642078046-vb10i71aas8ei9rumt25j7moed32gvea.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.modify",
+      "https://www.googleapis.com/auth/gmail.send"
+    ]
+  }
+}

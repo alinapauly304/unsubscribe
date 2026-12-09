@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Unsubscribe Radar</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 14px system-ui, sans-serif; margin: 0; color: #0f172a; background: #f8fafc; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px; }
+  h1 { margin: 0; font-size: 22px; }
+  .sub { color: #64748b; margin: 4px 0 20px; }
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; }
+  select, button { font: inherit; padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; }
+  button.main { background: #0f172a; color: #fff; border-color: #0f172a; }
+  button.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+  button:disabled { opacity: .5; cursor: default; }
+  .grow { flex: 1; }
+  .prog { height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 10px; overflow: hidden; display: none; }
+  .prog i { display: block; height: 100%; width: 0; background: #2563eb; transition: width .2s; }
+  .status { color: #64748b; margin-top: 6px; min-height: 1.2em; font-size: 13px; }
+  .stats { display: flex; gap: 12px; margin: 18px 0; }
+  .stat { flex: 1; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 22px; }
+  .stat span { color: #64748b; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+  th { text-align: left; font-size: 12px; color: #64748b; font-weight: 600; padding: 10px; background: #f1f5f9; }
+  td { padding: 10px; border-top: 1px solid #f1f5f9; vertical-align: middle; }
+  td.n { font-variant-numeric: tabular-nums; }
+  .who b { display: block; } .who span { color: #64748b; font-size: 12px; }
+  .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #fee2e2; color: #b91c1c; font-weight: 600; }
+  .pill.mid { background: #fef3c7; color: #92400e; } .pill.ok { background: #dcfce7; color: #166534; }
+  .acts { display: flex; gap: 6px; justify-content: flex-end; }
+  .acts button { padding: 5px 10px; font-size: 13px; }
+  tr.done td { opacity: .45; } tr.done .result { opacity: 1; color: #166534; font-weight: 600; }
+  .result { font-size: 12px; color: #b91c1c; }
+  label.chk { display: flex; gap: 6px; align-items: center; color: #334155; }
+  .empty { text-align: center; color: #64748b; padding: 40px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>📡 Unsubscribe Radar</h1>
+    <div class="sub">Newsletters and promo mail you don't open. Reads headers only, never message content.</div>
+
+    <div class="bar">
+      <select id="days"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="180">Last 180 days</option></select>
+      <select id="max"><option value="1000">up to 1,000 emails</option><option value="3000" selected>up to 3,000 emails</option><option value="6000">up to 6,000 emails</option></select>
+      <button id="scan" class="main">Scan inbox</button>
+      <span class="grow"></span>
+      <label class="chk"><input type="checkbox" id="onlyNever" /> Only never opened</label>
+      <button id="bulk" class="danger" disabled>Unsubscribe + archive selected</button>
+    </div>
+    <div class="prog" id="prog"><i></i></div>
+    <div class="status" id="status"></div>
+
+    <div class="stats" id="stats" hidden>
+      <div class="stat"><b id="s-senders"></b><span>mailing lists</span></div>
+      <div class="stat"><b id="s-emails"></b><span>emails from them</span></div>
+      <div class="stat"><b id="s-never"></b><span>lists you never opened</span></div>
+      <div class="stat"><b id="s-done"></b><span>cleaned up so far</span></div>
+    </div>
+
+    <table id="tbl" hidden>
+      <thead><tr><th><input type="checkbox" id="all" /></th><th>Sender</th><th>Emails</th><th>Opened</th><th>Last</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty">Hit <b>Scan inbox</b> to begin.</div>
+  </div>
+  <script type="module" src="radar.js"></script>
+</body>
+</html>
